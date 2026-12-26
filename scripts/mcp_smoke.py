@@ -50,7 +50,8 @@ async def main() -> int:
     env = os.environ.copy()
     env.setdefault("MUSIC_SOURCES", "kuwo,netease")
     proc = subprocess.Popen(
-        [str(ROOT / ".venv" / "Scripts" / "python.exe"), "-m", "music_mcp"],
+        # macOS 适配：原版写死 Windows 的 .venv/Scripts/python.exe；本脚本本来就跑在 venv 的 python 下
+        [sys.executable, "-m", "music_mcp"],
         cwd=str(ROOT),
         stdin=subprocess.PIPE,
         stdout=subprocess.PIPE,
